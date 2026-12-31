@@ -1,4 +1,4 @@
-﻿namespace SkyDesert.Localization.Core
+﻿namespace SkyDesert.Localization.Locales
 {
     public sealed class LocaleAlreadyExistsException : LocaleRegistryException
     {

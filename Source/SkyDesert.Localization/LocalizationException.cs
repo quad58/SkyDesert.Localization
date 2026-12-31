@@ -22,19 +22,24 @@ namespace SkyDesert.Localization
 
         }
 
-        protected virtual IEnumerable<Detail> Details => Enumerable.Empty<Detail>();
+        protected virtual IEnumerable<LocalizationExceptionDetail> Details => Enumerable.Empty<LocalizationExceptionDetail>();
 
         public override string ToString()
         {
+            return Format(this, Details);
+        }
+
+        public static string Format(Exception exception, IEnumerable<LocalizationExceptionDetail> details)
+        {
             StringBuilder stringBuilder = new StringBuilder();
 
-            stringBuilder.Append(GetType().FullName);
-            if (!string.IsNullOrEmpty(Message))
+            stringBuilder.Append(exception.GetType().FullName);
+            if (!string.IsNullOrEmpty(exception.Message))
             {
-                stringBuilder.Append($": {Message}");
+                stringBuilder.Append($": {exception.Message}");
             }
 
-            using (IEnumerator<Detail> enumerator = Details.GetEnumerator())
+            using (IEnumerator<LocalizationExceptionDetail> enumerator = details.GetEnumerator())
             {
                 if (enumerator.MoveNext())
                 {
@@ -50,35 +55,18 @@ namespace SkyDesert.Localization
                 }
             }
 
-            if (InnerException != null)
+            if (exception.InnerException != null)
             {
                 stringBuilder.Append(" ---> ");
-                stringBuilder.Append(InnerException.ToString());
+                stringBuilder.Append(exception.InnerException.ToString());
                 stringBuilder.Append(Environment.NewLine);
                 stringBuilder.Append("   --- End of inner exception stack trace ---");
             }
 
             stringBuilder.Append(Environment.NewLine);
-            stringBuilder.Append(StackTrace);
+            stringBuilder.Append(exception.StackTrace);
 
             return stringBuilder.ToString();
-        }
-
-        protected readonly struct Detail
-        {
-            public Detail(string name, string value)
-            {
-                Name = name;
-                Value = value;
-            }
-
-            public string Name { get; }
-            public string Value { get; }
-
-            public override string ToString()
-            {
-                return $"{Name}: {Value}";
-            }
         }
     }
 }

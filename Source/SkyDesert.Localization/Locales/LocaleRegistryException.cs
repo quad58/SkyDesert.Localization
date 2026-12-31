@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace SkyDesert.Localization.Core
+namespace SkyDesert.Localization.Locales
 {
     public class LocaleRegistryException : LocalizationException
     {
@@ -12,6 +12,6 @@ namespace SkyDesert.Localization.Core
 
         public string LocaleIdentifier { get; }
 
-        protected override IEnumerable<Detail> Details => base.Details.Append(new Detail(nameof(LocaleIdentifier), LocaleIdentifier));
+        protected override IEnumerable<LocalizationExceptionDetail> Details => base.Details.Append(new LocalizationExceptionDetail(nameof(LocaleIdentifier), LocaleIdentifier));
     }
 }
