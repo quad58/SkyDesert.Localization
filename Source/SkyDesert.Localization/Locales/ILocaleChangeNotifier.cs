@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace SkyDesert.Localization.Core
+namespace SkyDesert.Localization.Locales
 {
     public interface ILocaleChangeNotifier
     {

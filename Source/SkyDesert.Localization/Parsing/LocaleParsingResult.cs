@@ -1,4 +1,4 @@
-﻿using SkyDesert.Localization.Core;
+﻿using SkyDesert.Localization.Locales;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;

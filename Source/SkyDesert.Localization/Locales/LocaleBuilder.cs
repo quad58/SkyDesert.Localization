@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace SkyDesert.Localization.Core
+namespace SkyDesert.Localization.Locales
 {
     public class LocaleBuilder : ILocaleBuilder
     {

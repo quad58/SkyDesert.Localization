@@ -1,7 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using System.Collections.Generic;
 
-namespace SkyDesert.Localization.Core
+namespace SkyDesert.Localization.Locales
 {
     public class ConcurrentLocaleBuilder : ILocaleBuilder
     {

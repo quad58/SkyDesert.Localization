@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace SkyDesert.Localization.Core
+namespace SkyDesert.Localization.Locales
 {
     public sealed class LocaleRegistry : ILocaleProvider, ILocaleChangeNotifier
     {

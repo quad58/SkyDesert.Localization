@@ -14,6 +14,6 @@ namespace SkyDesert.Localization.Parsing
         public LocaleParsingDiagnosticDescriptor Descriptor { get; }
         public LocaleParsingLocation Location { get; }
 
-        protected override IEnumerable<Detail> Details => base.Details.Append(new Detail(nameof(Location), Location.ToString()));
+        protected override IEnumerable<LocalizationExceptionDetail> Details => base.Details.Append(new LocalizationExceptionDetail(nameof(Location), Location.ToString()));
     }
 }

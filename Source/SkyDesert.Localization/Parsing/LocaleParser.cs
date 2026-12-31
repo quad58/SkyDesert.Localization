@@ -1,5 +1,5 @@
-using SkyDesert.Localization.Core;
-using SkyDesert.Localization.Extensions;
+using SkyDesert.Localization.Locales;
+using SkyDesert.Localization.Text;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -8,6 +8,20 @@ namespace SkyDesert.Localization.Parsing
 {
     public class LocaleParser : ILocaleParser, ILocaleValidator
     {
+        public LocaleParser(ICharacterFinder characterFinder)
+        {
+            if (characterFinder == null) throw new ArgumentNullException(nameof(characterFinder));
+
+            CharacterFinder = characterFinder;
+        }
+
+        public LocaleParser()
+        {
+            CharacterFinder = new EscapedSkippingCharacterFinder();
+        }
+
+        private ICharacterFinder CharacterFinder;
+
         private delegate void LineResolver(string input, int line);
         protected delegate void DiagnosticDescriptorHandler(LocaleParsingDiagnosticDescriptor descriptor, int character);
         private delegate void DiagnosticHandler(LocaleParsingDiagnostic diagnostic);
@@ -98,7 +112,7 @@ namespace SkyDesert.Localization.Parsing
             key = null;
             translation = null;
 
-            int equalsIndex = input.IndexOf('=', true);
+            int equalsIndex = CharacterFinder.FindCharacter(input, '=');
             if (equalsIndex == -1)
             {
                 handleDiagnosticDescriptor(new LocaleParsingKeyWithoutValueDescriptor(), input.TrimEnd().Length);
@@ -118,7 +132,7 @@ namespace SkyDesert.Localization.Parsing
 
         protected virtual string RemoveComment(string input)
         {
-            int sharpIndex = input.IndexOf('#', true);
+            int sharpIndex = CharacterFinder.FindCharacter(input, '#');
             if (sharpIndex != -1)
             {
                 input = input.Substring(0, sharpIndex);

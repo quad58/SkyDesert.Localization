@@ -12,6 +12,6 @@ namespace SkyDesert.Localization.Translation
 
         public string Argument { get; }
 
-        protected override IEnumerable<Detail> Details => base.Details.Append(new Detail(nameof(Argument), Argument));
+        protected override IEnumerable<LocalizationExceptionDetail> Details => base.Details.Append(new LocalizationExceptionDetail(nameof(Argument), Argument));
     }
 }
